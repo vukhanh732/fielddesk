@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Sandbox {
+  id      String       @id @default(uuid())
+  token   String       @unique
+  expires DateTime
+  version Int          @default(0)
+  data    Json
+  custody Assignment[]
+
+  @@index([expires])
+}
+
+model Assignment {
+  id        String    @id @default(uuid())
+  sandbox   String
+  parent    Sandbox   @relation(fields: [sandbox], references: [id], onDelete: Cascade)
+  tag       String
+  employee  String
+  reserved  DateTime  @default(now())
+  issued    DateTime?
+  ended     DateTime?
+  condition String?
+}
+
+model Lab {
+  key  String @id
+  data Json
+}

@@ -1,0 +1,65 @@
+{
+  "name": "deskflow",
+  "version": "1.0.0",
+  "description": "IT operations workspace for access approvals, laptop custody and support.",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "dev": "next dev -H localhost",
+    "build": "next build --webpack",
+    "start": "sh scripts/start.sh",
+    "seed": "tsx prisma/seed.ts",
+    "lint": "eslint src tests scripts prisma/seed.ts",
+    "check": "tsc --noEmit",
+    "e2e": "playwright test",
+    "migrate": "prisma migrate deploy",
+    "lab:sync": "node --env-file=.env.lab --import tsx scripts/sync.ts",
+    "lab": "sh scripts/lab.sh",
+    "postinstall": "prisma generate",
+    "cleanup": "tsx scripts/cleanup.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vukhanh732/deskflow.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vukhanh732/deskflow/issues"
+  },
+  "homepage": "https://github.com/vukhanh732/deskflow#readme",
+  "dependencies": {
+    "@azure/msal-node": "^7.2.5",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@prisma/client": "^6.19.3",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "deepmerge-ts": "8.0.2"
+  },
+  "private": true
+}

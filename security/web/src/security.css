@@ -1,0 +1,40 @@
+.security.security{
+ --navy:#1b2129;--teal:#924008;--line:#d2d4d7;background:#f1f1ef;font-family:'Instrument Sans',Arial,sans-serif;
+ font-size:15px;
+}
+.security.security nav{background:#191b20;padding:0 13px 14px;gap:3px}
+.security.security nav .suite{padding:18px 10px;font-size:24px;font-weight:660;color:white;letter-spacing:-1px}
+.monogram{width:30px;height:30px;color:#161918;background:#ffb559;font:bold 22px/30px monospace;text-align:center;border-radius:3px}
+.security.security nav a{border-radius:3px;color:#d8d9df;font-size:15px}
+.security.security nav .return{background:#2a2e35;color:#fff;margin:0 0 24px}
+.security.security nav a.active,.security.security nav a:hover{background:#393229;box-shadow:inset 3px 0 #ffad48;color:#ffe0b9}
+.security.security nav small,.security.security nav footer{color:#aeb2be}
+.security.security header{background:#fff;border-bottom:1px solid #b9bbbf}
+.security.security .demo{background:#f0efeb;color:#514938;border-radius:3px}
+.security.security h1{font-size:clamp(30px,3vw,46px);font-weight:570;letter-spacing:-.045em;line-height:1.12}
+.security.security section{border-radius:3px;box-shadow:none}
+.security.security :is(input,select,button,.primary,.secondary,.status,.late){border-radius:4px}
+.security.security .primary{background:#26292e;color:#fff}
+.security.security .primary:hover{background:#524536}
+.security.security .tabs button[aria-pressed=true]{color:#632c09;border-bottom:3px solid #de7927}
+.security.security .filters{background:#faf9f6}
+.security.security th{background:#e8e8e6;color:#44484f}
+.security.security td{padding-block:10px;border-color:#e2e1df}
+.security.security tr:hover td{background:#fff6e5}
+.security.security .ticket-line>svg,.security.security .ticket-title>svg{background:#efeeeb;color:#373943;border-radius:3px}
+.security.security code{font-size:12px}
+.security.security .riskline,.security.security .custody{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding:14px 0;margin:0 0 18px;font-size:14px;border-block:1px solid #c3c4c7}
+.security .riskline span:first-child{font-weight:640}
+.security .riskbar{display:flex;flex:1;gap:2px;height:7px}
+.security [data-priority=High]{--stripe:#b13d25}
+.security [data-priority=Medium]{--stripe:#de931b}
+.security [data-priority=Low]{--stripe:#8792a4}
+.security .riskbar i,.security .riskline span[data-priority]:before{background:var(--stripe)}
+.security .riskline span[data-priority]:before{content:'';display:inline-block;width:8px;height:8px;margin-right:6px}
+.security.security .custody{margin:20px 0;background:#242831;padding:13px 17px;color:white;border:0}
+.security .custody b{color:#ffc278;margin-left:auto}
+.security.security .back-home{display:none}
+@media(max-width:1024px){.security.security header .back-home{display:inline-flex;color:#222;font-weight:700}.security.security nav.show{overflow:auto;top:60px}}
+@media(max-width:800px){.security.security header .back-home{display:none}.security.security .riskline{gap:10px}.security .riskbar{order:5;flex-basis:100%}.security.security .custody{gap:9px}.security.security .custody b{margin:0}.security.security td{padding-block:3px}}
+.security .purpose{max-width:60ch;line-height:1.5;margin:10px 0;color:#404651;font-size:16px}
+.security .queueHeading{font-size:20px;margin:25px 0 4px}
