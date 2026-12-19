@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   CalendarDays,
+  Wrench,
   Users,
   TicketCheck,
   LaptopMinimal,
@@ -34,6 +35,7 @@ const nav = [
   ['Requests', TicketCheck],
   ['Devices', LaptopMinimal],
   ['Activity', History],
+  ['Tools', Wrench],
 ] as const
 const post = async (op: string, body: unknown = {}): Promise<Data> =>
   (

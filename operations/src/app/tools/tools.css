@@ -1,0 +1,228 @@
+.filebench {
+  max-width: 1200px;
+  padding-top: 0;
+  color: var(--ink);
+}
+.filebench header,
+.benchHead,
+.fileRow,
+.filebench nav,
+.benchHead span,
+.filebench button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filebench header,
+.benchHead,
+.fileRow {
+  justify-content: space-between;
+}
+.filebench header {
+  height: 80px;
+  border-bottom: 1px solid var(--ink);
+}
+.filebench nav {
+  gap: 24px;
+}
+.filebench nav a {
+  color: var(--ink);
+}
+.filebench h1 {
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.benchHead {
+  margin-top: 42px;
+  flex-wrap: wrap;
+}
+.benchHead span {
+  font: 14px monospace;
+  color: #2346ae;
+}
+.filebench p,
+.filebench dd,
+.filebench small {
+  color: #485569;
+  line-height: 1.5;
+  font-size: 15px;
+  margin: 6px 0 0;
+}
+.filebench > p {
+  font-size: 18px;
+}
+.benchColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  gap: 5%;
+  margin: 34px 0 50px;
+}
+.filebench button {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  min-height: 44px;
+  border-radius: 0;
+  font:
+    600 16px 'Instrument Sans',
+    sans-serif;
+  text-align: left;
+  padding: 14px 4px;
+}
+.filebench button:hover,
+.filebench button[aria-pressed='true'] {
+  background: #edf1ff;
+  color: #1835bf;
+}
+.filebench button:focus-visible {
+  outline: 3px solid #284ad3;
+}
+.filebench .dropSheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(#263db420 1px, transparent 1px) 0 0/18px 18px,
+    #edf1ff;
+  border: 1px dashed #5269c5;
+  border-radius: 6px;
+  color: #1c39b9;
+  min-height: 225px;
+}
+.filebench .dropSheet strong {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+}
+.filebench .dropSheet:hover,
+.filebench .dragging {
+  background: #dce5ff;
+  box-shadow: inset 0 0 0 2px #294ad9;
+}
+.filebench h2 {
+  margin: 26px 0 10px;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.suggestions h2:first-child {
+  margin: 0 0 6px;
+}
+.filebench .exampleRow,
+.filebench .actionRow {
+  border-top: 1px solid #cdd2db;
+  width: 100%;
+}
+.filebench .exampleRow small {
+  margin: 0 0 0 auto;
+  text-transform: uppercase;
+  font: 13px monospace;
+}
+.filebench .actionRow {
+  justify-content: space-between;
+  padding: 16px 9px;
+}
+.actionRow svg,
+.exampleRow svg {
+  flex: none;
+  color: #2842c6;
+}
+.actionRow small {
+  display: block;
+  font-weight: 400;
+}
+.suggestions {
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+}
+.filebench dl {
+  margin: 26px 0;
+}
+.filebench dt {
+  border-top: 1px solid #ced3d9;
+  padding: 19px 0 0;
+  font-weight: 600;
+}
+.filebench dd {
+  margin: 4px 0 19px;
+}
+.fileRow button {
+  color: #203cbd;
+}
+.fileRow strong {
+  font-size: 20px;
+  min-width: 0;
+}
+.fileOutput pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 320px;
+  overflow: auto;
+  background: #192233;
+  color: #f3f6fb;
+  padding: 18px;
+  font: 14px/1.6 monospace;
+}
+.filebench [role='alert'] {
+  color: #912d15;
+  background: #ffefe5;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.filebench footer {
+  border-top: 1px solid #b7bece;
+  padding-top: 18px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .benchColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .benchHead {
+    margin-top: 26px;
+  }
+  .filebench .dropSheet {
+    min-height: 160px;
+  }
+  .filebench nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .filebench header .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .filebench header {
+    height: 66px;
+  }
+  .filebench > p {
+    font-size: 16px;
+  }
+}
+.filebench nav {
+  margin: 0;
+  flex-wrap: nowrap;
+}
+.filebench nav a {
+  padding: 0;
+  margin: 0;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: inherit;
+}
+.filebench footer {
+  display: block;
+}
+@media (max-width: 360px) {
+  .filebench header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .filebench .dropSheet small {
+    font-size: 13px;
+  }
+}

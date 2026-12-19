@@ -529,3 +529,69 @@ body {
     gap: 0;
   }
 }
+@media (max-width: 490px) {
+  .field header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .field header nav {
+    gap: clamp(8px, 3vw, 15px);
+  }
+}
+@media (min-width: 961px) and (max-width: 1340px) {
+  .shell aside footer {
+    display: none;
+  }
+}
+.field .note {
+  padding-block: clamp(32px, 4.2vw, 64px);
+}
+.quickCheck {
+  max-width: 415px;
+  margin-top: 20px;
+}
+.quickCheck button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  color: #243da6;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #bac3da;
+  font-size: 16px;
+  font-weight: 600;
+}
+.quickCheck button:hover {
+  background: #edf0ff;
+  color: #142776;
+}
+.quickCheck button span {
+  margin-left: auto;
+  font: 22px monospace;
+}
+.sampleResult {
+  border-left: 3px solid #dc7926;
+  background: #fff2dd;
+  padding: 14px 16px;
+}
+.field .sampleResult p {
+  font-size: 15px;
+  margin: 6px 0;
+}
+.aboutLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+@media (max-width: 740px) {
+  .field .note {
+    padding: 25px 0 12px;
+  }
+  .quickCheck {
+    margin-top: 14px;
+  }
+}

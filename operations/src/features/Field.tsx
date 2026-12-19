@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Monitor, ShieldCheck, UsersRound, ScanLine } from 'lucide-react'
+import { registerSample } from './registerSample'
 import { Brand } from './Art'
 import type { State } from '../domain/work'
 
@@ -175,7 +176,59 @@ export function SecurityPage({
   className?: string
   path?: 'about' | 'findings'
 }) {
-  return <a className={className} href={'/security/' + path}>{children}</a>
+  return (
+    <a className={className} href={'/security/' + path}>
+      {children}
+    </a>
+  )
+}
+function QuickCheck() {
+  const [result, setResult] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function check() {
+    setBusy(true)
+    try {
+      const { review } = await import('./fileTools')
+      const action = review('devices.csv', registerSample).actions.find(
+        (tool) => tool.name === 'Check asset IDs',
+      )
+      if (!action) throw Error()
+      setResult(action.run())
+    } catch {
+      setResult('Unable to load this check. Open File tools to try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="quickCheck">
+      <button
+        type="button"
+        disabled={busy}
+        aria-expanded={!!result}
+        aria-controls="quick-result"
+        onClick={() => (result ? setResult('') : void check())}
+      >
+        <ScanLine size={19} />
+        {busy ? 'Reading sample…' : result ? 'Close sample' : 'Check a sample CSV'}{' '}
+        <span>{result ? '−' : '+'}</span>
+      </button>
+      <div id="quick-result" aria-live="polite">
+        {result && (
+          <div className="sampleResult">
+            <strong>{result.split('\n')[0]}</strong>
+            {result.includes('SB-LT-014') && (
+              <p>
+                SB-LT-014 appears twice, once as <b>Issued</b> and once as <b>Available</b>. Check
+                custody before handing it out.
+              </p>
+            )}
+            <Link href="/tools">Open file tools ↗</Link>
+          </div>
+        )}
+      </div>
+    </div>
+  )
 }
 export function Home() {
   const [state, set] = useState<State>()
@@ -201,6 +254,7 @@ export function Home() {
         <nav>
           <Link href="/today">Service desk</Link>
           <SecurityPage>Security</SecurityPage>
+          <Link href="/tools">Tools</Link>
           <a href="#about">About</a>
         </nav>
         <span>Portfolio demo · Vu Luu</span>
@@ -216,8 +270,8 @@ export function Home() {
             <span>Verify the fix.</span>
           </h1>
           <p>
-            Ava starts work with a laptop running outdated software. Assign her device in the
-            service desk, then check the update in the security queue.
+            Ava’s new laptop needs a software update. Follow the handover from IT support to a
+            verified security fix.
           </p>
           <div className="starts">
             <Link className="go" href="/today">
@@ -227,6 +281,7 @@ export function Home() {
               Security <ArrowUpRight size={18} />
             </SecurityPage>
           </div>
+          <QuickCheck />
         </div>
         <div className="draft">
           <div className="render">
@@ -268,14 +323,25 @@ export function Home() {
       <section id="about" aria-labelledby="about-title">
         <div>
           <span className="location">About the project</span>
-          <h2 id="about-title">Why connect IT support and security?</h2>
+          <h2 id="about-title">Who has the laptop? Did the fix work?</h2>
           <p>
-            I’m Vu Luu. I built Fielddesk to answer two questions that come up when an application
-            needs patching. Who has the laptop, and how can we prove the update worked?
+            I’m Vu Luu. I linked laptop handovers to security cases by asset tag. Analysts can see
+            who received a device and check a fresh inventory sample before closing the case.
           </p>
-          <a href="https://security-vu.netlify.app/">
-            View Vu’s portfolio <ArrowUpRight size={16} />
-          </a>
+          <h3>File tools for technicians</h3>
+          <p>
+            I adapted JellyKit’s drag-and-drop workflow to recommend checks based on the file. Find
+            duplicate asset IDs, review inventory age or extract log errors. Files stay in the
+            browser.
+          </p>
+          <div className="aboutLinks">
+            <Link href="/tools">
+              Try the samples <ArrowUpRight size={16} />
+            </Link>
+            <a href="https://security-vu.netlify.app/">
+              View Vu’s portfolio <ArrowUpRight size={16} />
+            </a>
+          </div>
         </div>
         <div>
           <h3>Recruiter walkthrough</h3>

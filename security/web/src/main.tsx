@@ -130,7 +130,7 @@ function App() {
       <nav className={menu ? "show" : ""}>
         <a className="suite" href="/"><span className="monogram">F</span>Fielddesk</a>
         <a className="return" href="/today"><ArrowLeft/> Service desk</a>
-        <a href="/#about">About Fielddesk</a><small>Endpoint security</small>
+        <a href="/tools">File tools</a><a href="/#about">About Fielddesk</a><small>Endpoint security</small>
         {nav.map(([path, name, Icon]) => (
           <NavLink
             key={path}
